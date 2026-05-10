@@ -7,6 +7,7 @@ import { createStore } from 'app/store/store';
 import Loading from 'common/components/Loading/Loading';
 import React, { lazy, useEffect, useState } from 'react';
 import { Provider } from 'react-redux';
+import { BrowserRouter } from 'react-router-dom';
 
 /*
  * We need to configure logging before anything else happens - useLayoutEffect ensures we set this at the first
@@ -50,9 +51,11 @@ const InvokeAIUI = () => {
 
   return (
     <Provider store={store}>
-      <React.Suspense fallback={<Loading />}>
-        <App />
-      </React.Suspense>
+      <BrowserRouter>
+        <React.Suspense fallback={<Loading />}>
+          <App />
+        </React.Suspense>
+      </BrowserRouter>
     </Provider>
   );
 };
